@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة اعتمدها - الوساطة المالية الموثوقة</title>
+    
+    <!-- روابط الخطوط العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- روابط ملفات CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- مكتبة الرسوم البيانية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- مكتبة التحريكات AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- إعدادات PWA -->
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- شريط التنقل الرئيسي -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- شعار المنصة -->
+            <div class="nav-logo">
+                <i class="fas fa-handshake"></i>
+                <span>منصة اعتمدها</span>
+                <small>الوساطة المالية الموثوقة</small>
+            </div>
+            
+            <!-- قائمة الروابط -->
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#transactions" class="nav-link">المعاملات</a>
+                <a href="#services" class="nav-link">الخدمات</a>
+                <a href="#chat" class="nav-link">الشات</a>
+                <a href="#about" class="nav-link">حولنا</a>
+                <a href="#contact" class="nav-link">اتصل بنا</a>
+                
+                <!-- أزرار تسجيل الدخول والبحث -->
+                <div class="nav-actions">
+                    <button class="btn btn-search" onclick="showSearchModal()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn btn-login" onclick="showLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                    <button class="btn btn-language" onclick="toggleLanguage()">
+                        English
+                    </button>
+                </div>
+            </div>
+            
+            <!-- زر القائمة للهواتف -->
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    منصة اعتمدها للوساطة المالية
+                </h1>
+                <p class="hero-subtitle">منصة آمنة وموثوقة لإدارة المعاملات التجارية والمالية مع ضمان الحماية الكاملة لجميع الأطراف</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showTransactionModal()">
+                        <i class="fas fa-plus-circle"></i>
+                        إنشاء معاملة جديدة
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="showServicesModal()">
+                        <i class="fas fa-list"></i>
+                        استكشف الخدمات
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>حماية كاملة</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>معاملات آمنة 100%</h3>
+                        <p>جميع المعاملات محمية بتقنيات التشفير المتقدمة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعاملات -->
+    <section id="transactions" class="transactions">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">المعاملات المتاحة</h2>
+                <p class="section-subtitle">تصفح المعاملات المتاحة أو أنشئ معاملة جديدة</p>
+            </div>
+            
+            <!-- أزرار التصفية -->
+            <div class="filter-buttons" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" data-filter="all">جميع المعاملات</button>
+                <button class="filter-btn" data-filter="buyer">مشتري</button>
+                <button class="filter-btn" data-filter="seller">بائع</button>
+                <button class="filter-btn" data-filter="electronics">إلكترونيات</button>
+                <button class="filter-btn" data-filter="vehicles">مركبات</button>
+                <button class="filter-btn" data-filter="real-estate">عقارات</button>
+            </div>
+            
+            <!-- قائمة المعاملات -->
+            <div class="transactions-grid" id="transactionsGrid">
+                <!-- سيتم ملء المعاملات ديناميكياً -->
+            </div>
+            
+            <!-- زر إنشاء معاملة جديدة -->
+            <div class="create-transaction-btn" data-aos="fade-up" data-aos-delay="200">
+                <button class="btn btn-primary btn-large" onclick="showTransactionModal()">
+                    <i class="fas fa-plus-circle"></i>
+                    إنشاء معاملة جديدة
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">خدماتنا</h2>
+                <p class="section-subtitle">نقدم مجموعة شاملة من الخدمات المتقدمة لتلبية جميع احتياجاتك</p>
+            </div>
+            <div class="services-grid">
+                <!-- خدمة الوساطة المالية -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>الوساطة المالية</h3>
+                    <p>وساطة آمنة وموثوقة لجميع أنواع المعاملات المالية والتجارية</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> حماية كاملة</span>
+                        <span><i class="fas fa-check"></i> تتبع فوري</span>
+                        <span><i class="fas fa-check"></i> دعم 24/7</span>
+                    </div>
+                    <button class="btn btn-outline">تعرف على المزيد</button>
+                </div>
+                
+                <!-- خدمة الشات المباشر -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>الشات المباشر</h3>
+                    <p>تواصل مباشر بين المشتري والبائع مع حماية كاملة للمحادثة</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> محادثة آمنة</span>
+                        <span><i class="fas fa-check"></i> مشاركة الملفات</span>
+                        <span><i class="fas fa-check"></i> تسجيل المحادثات</span>
+                    </div>
+                    <button class="btn btn-outline">تعرف على المزيد</button>
+                </div>
+                
+                <!-- خدمة إدارة المعاملات -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>إدارة المعاملات</h3>
+                    <p>إدارة شاملة للمعاملات من الإنشاء حتى الإنجاز</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> تتبع الحالة</span>
+                        <span><i class="fas fa-check"></i> إشعارات فورية</span>
+                        <span><i class="fas fa-check"></i> تقارير مفصلة</span>
+                    </div>
+                    <button class="btn btn-outline">تعرف على المزيد</button>
+                </div>
+
+                <!-- خدمة الحماية -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>الحماية الشاملة</h3>
+                    <p>حماية كاملة لجميع المعاملات والأموال والمعلومات</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> تشفير متقدم</span>
+                        <span><i class="fas fa-check"></i> مراقبة مستمرة</span>
+                        <span><i class="fas fa-check"></i> تأمين شامل</span>
+                    </div>
+                    <button class="btn btn-outline">تعرف على المزيد</button>
+                </div>
+
+                <!-- خدمة الدعم الفني -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>الدعم الفني</h3>
+                    <p>دعم فني متواصل على مدار الساعة لحل جميع المشاكل</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> دعم 24/7</span>
+                        <span><i class="fas fa-check"></i> رد فوري</span>
+                        <span><i class="fas fa-check"></i> حلول سريعة</span>
+                    </div>
+                    <button class="btn btn-outline">تعرف على المزيد</button>
+                </div>
+
+                <!-- خدمة التقارير -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>التقارير والتحليلات</h3>
+                    <p>تقارير مفصلة وتحليلات متقدمة لجميع المعاملات</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> تقارير مفصلة</span>
+                        <span><i class="fas fa-check"></i> تحليلات متقدمة</span>
+                        <span><i class="fas fa-check"></i> إحصائيات دقيقة</span>
+                    </div>
+                    <button class="btn btn-outline">تعرف على المزيد</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشات -->
+    <section id="chat" class="chat-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">الشات المباشر</h2>
+                <p class="section-subtitle">تواصل مباشر وآمن بين المشتري والبائع</p>
+            </div>
+            
+            <div class="chat-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="chat-sidebar">
+                    <div class="chat-header">
+                        <h3>المحادثات النشطة</h3>
+                        <button class="btn btn-sm" onclick="refreshChats()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="chat-list" id="chatList">
+                        <!-- سيتم ملء قائمة المحادثات ديناميكياً -->
+                    </div>
+                </div>
+                
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <h4 id="currentChatUser">اختر محادثة</h4>
+                                <span id="currentChatStatus">غير متصل</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn btn-sm" onclick="toggleChatSettings()">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <button class="btn btn-sm" onclick="clearChat()">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="no-chat-selected">
+                            <i class="fas fa-comments"></i>
+                            <p>اختر محادثة للبدء في التحدث</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <div class="input-group">
+                            <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." disabled>
+                            <button class="btn btn-primary" onclick="sendMessage()" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-actions">
+                            <button class="btn btn-sm" onclick="attachFile()">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="btn btn-sm" onclick="sendEmoji()">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section id="statistics" class="statistics">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">إحصائيات المنصة</h2>
+                <p class="section-subtitle">أرقام تتحدث عن نجاحنا وثقة عملائنا</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="counter">+15K</h3>
+                        <p>معاملة مكتملة</p>
+                    </div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="counter">+5K</h3>
+                        <p>مستخدم نشط</p>
+                    </div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="counter">+50M</h3>
+                        <p>ريال قيمة المعاملات</p>
+                    </div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="counter">24/7</h3>
+                        <p>دعم متواصل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حول المنصة -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <div class="about-badge">
+                        <i class="fas fa-star"></i>
+                        <span>منصة معتمدة رسمياً</span>
+                    </div>
+                    <h2>حول منصة اعتمدها</h2>
+                    <p>منصة اعتمدها هي منصة وساطة مالية متخصصة في إدارة المعاملات التجارية والمالية. نقدم خدمات آمنة وموثوقة مع ضمان الحماية الكاملة لجميع الأطراف.</p>
+                    <div class="about-features">
+                        <div class="feature" data-aos="fade-up" data-aos-delay="100">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h4>حماية كاملة</h4>
+                                <p>حماية شاملة لجميع المعاملات والأموال</p>
+                            </div>
+                        </div>
+                        <div class="feature" data-aos="fade-up" data-aos-delay="200">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <h4>وساطة موثوقة</h4>
+                                <p>وساطة آمنة وموثوقة لجميع الأطراف</p>
+                            </div>
+                        </div>
+                        <div class="feature" data-aos="fade-up" data-aos-delay="300">
+                            <div class="feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <h4>دعم 24/7</h4>
+                                <p>دعم فني متواصل على مدار الساعة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <div class="image-container">
+                        <i class="fas fa-handshake"></i>
+                        <div class="image-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشهادات والاعتمادات -->
+    <section class="certificates">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">شهاداتنا واعتماداتنا</h2>
+                <p class="section-subtitle">نفخر بحصولنا على أعلى الشهادات والاعتمادات الدولية</p>
+            </div>
+            <div class="certificates-grid">
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="certificate-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ISO 27001</h3>
+                    <p>شهادة أمان المعلومات</p>
+                    <div class="certificate-badge">معتمد</div>
+                </div>
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="certificate-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>PCI DSS</h3>
+                    <p>معيار أمان البيانات</p>
+                    <div class="certificate-badge">معتمد</div>
+                </div>
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="certificate-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>ترخيص SAMA</h3>
+                    <p>هيئة النقد السعودية</p>
+                    <div class="certificate-badge">معتمد</div>
+                </div>
+                <div class="certificate-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="certificate-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>جائزة التميز</h3>
+                    <p>أفضل منصة وساطة 2024</p>
+                    <div class="certificate-badge">حاصل</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اتصل بنا -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">اتصل بنا</h2>
+                <p class="section-subtitle">نحن هنا لمساعدتك في أي وقت تحتاج فيه إلى دعم أو استفسار</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p>+966 50 123 4567</p>
+                            <small>متوفر 24/7</small>
+                        </div>
+                    </div>
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@brokerage.com</p>
+                            <small>رد فوري خلال ساعة</small>
+                        </div>
+                    </div>
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>الرياض، المملكة العربية السعودية</p>
+                            <small>المقر الرئيسي</small>
+                        </div>
+                    </div>
+                    <div class="contact-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>ساعات العمل</h4>
+                            <p>الأحد - الخميس: 8 ص - 6 م</p>
+                            <small>الجمعة: 9 ص - 1 م</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form" data-aos="fade-left">
+                    <form id="contactForm">
+                        <div class="form-header">
+                            <h3>أرسل لنا رسالة</h3>
+                            <p>سنرد عليك في أقرب وقت ممكن</p>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">الاسم الكامل</label>
+                                <input type="text" id="contactName" placeholder="أدخل اسمك الكامل" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">البريد الإلكتروني</label>
+                                <input type="email" id="contactEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">رقم الهاتف</label>
+                            <input type="tel" id="contactPhone" placeholder="أدخل رقم هاتفك">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">الموضوع</label>
+                            <select id="contactSubject" required>
+                                <option value="">اختر الموضوع</option>
+                                <option value="general">استفسار عام</option>
+                                <option value="support">دعم فني</option>
+                                <option value="transaction">معاملة</option>
+                                <option value="partnership">شراكة</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">الرسالة</label>
+                            <textarea id="contactMessage" placeholder="اكتب رسالتك هنا..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label for="loginUsername">اسم المستخدم</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء معاملة -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> إنشاء معاملة جديدة</h2>
+                <span class="close" onclick="closeModal('transactionModal')">&times;</span>
+            </div>
+            <form id="transactionForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="transactionType">نوع المعاملة</label>
+                        <select id="transactionType" required>
+                            <option value="">اختر نوع المعاملة</option>
+                            <option value="buyer">مشتري</option>
+                            <option value="seller">بائع</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">فئة السلعة</label>
+                        <select id="itemCategory" required>
+                            <option value="">اختر فئة السلعة</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="vehicles">مركبات</option>
+                            <option value="real-estate">عقارات</option>
+                            <option value="jewelry">مجوهرات</option>
+                            <option value="furniture">أثاث</option>
+                            <option value="clothing">ملابس</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemName">اسم السلعة</label>
+                    <input type="text" id="itemName" placeholder="أدخل اسم السلعة" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemDescription">وصف السلعة</label>
+                    <textarea id="itemDescription" placeholder="أدخل وصف مفصل للسلعة..." rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priceSAR">السعر بالريال السعودي</label>
+                        <input type="number" id="priceSAR" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="priceUSD">السعر بالدولار الأمريكي</label>
+                        <input type="number" id="priceUSD" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemCondition">حالة السلعة</label>
+                        <select id="itemCondition" required>
+                            <option value="">اختر حالة السلعة</option>
+                            <option value="new">جديد</option>
+                            <option value="like-new">كالجديد</option>
+                            <option value="good">جيد</option>
+                            <option value="fair">مقبول</option>
+                            <option value="poor">سيء</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemLocation">موقع السلعة</label>
+                        <input type="text" id="itemLocation" placeholder="أدخل موقع السلعة" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transactionNotes">ملاحظات إضافية</label>
+                    <textarea id="transactionNotes" placeholder="أي ملاحظات إضافية..." rows="2"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-plus-circle"></i> إنشاء المعاملة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة البحث -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-search"></i> البحث في المعاملات</h2>
+                <span class="close" onclick="closeModal('searchModal')">&times;</span>
+            </div>
+            <form id="searchForm" class="modal-form">
+                <div class="form-group">
+                    <label for="searchQuery">كلمة البحث</label>
+                    <input type="text" id="searchQuery" placeholder="ابحث في اسم أو وصف السلعة..." required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="searchCategory">فئة السلعة</label>
+                        <select id="searchCategory">
+                            <option value="">جميع الفئات</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="vehicles">مركبات</option>
+                            <option value="real-estate">عقارات</option>
+                            <option value="jewelry">مجوهرات</option>
+                            <option value="furniture">أثاث</option>
+                            <option value="clothing">ملابس</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="searchType">نوع المعاملة</label>
+                        <select id="searchType">
+                            <option value="">جميع الأنواع</option>
+                            <option value="buyer">مشتري</option>
+                            <option value="seller">بائع</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="minPrice">الحد الأدنى للسعر</label>
+                        <input type="number" id="minPrice" step="0.01" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxPrice">الحد الأقصى للسعر</label>
+                        <input type="number" id="maxPrice" step="0.01" placeholder="999999">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-search"></i> البحث
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="100">
+                    <div class="footer-logo">
+                        <i class="fas fa-handshake"></i>
+                        <span>منصة اعتمدها</span>
+                        <small>الوساطة المالية الموثوقة</small>
+                    </div>
+                    <p>منصة آمنة وموثوقة لإدارة المعاملات التجارية والمالية مع ضمان الحماية الكاملة لجميع الأطراف.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="200">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#transactions">المعاملات</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#chat">الشات</a></li>
+                        <li><a href="#about">حولنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="300">
+                    <h4>خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">الوساطة المالية</a></li>
+                        <li><a href="#">الشات المباشر</a></li>
+                        <li><a href="#">إدارة المعاملات</a></li>
+                        <li><a href="#">الحماية الشاملة</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="400">
+                    <h4>الدعم</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">سياسة الأمان</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="500">
+                    <h4>اتصل بنا</h4>
+                    <div class="contact-info-footer">
+                        <div class="contact-item-footer">
+                            <i class="fas fa-phone"></i>
+                            <span>+966 50 123 4567</span>
+                        </div>
+                        <div class="contact-item-footer">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@brokerage.com</span>
+                        </div>
+                        <div class="contact-item-footer">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الرياض، المملكة العربية السعودية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 منصة اعتمدها. جميع الحقوق محفوظة.</p>
+                    <div class="footer-badges">
+                        <span class="badge">معتمد رسمياً</span>
+                        <span class="badge">آمن 100%</span>
+                        <span class="badge">دعم 24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ملف JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- تحميل مكتبة AOS -->
+    <script>
+        // تهيئة مكتبة AOS بعد تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 1000,
+                    easing: 'ease-in-out',
+                    once: true,
+                    mirror: false,
+                    offset: 100
+                });
+            }
+        });
+    </script>
+</body>
+</html> 
+</html> 

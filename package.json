@@ -1,0 +1,52 @@
+{
+  "name": "brokerage-platform",
+  "version": "3.0.0",
+  "description": "منصة اعتمدها للوساطه  مالية رسمية متقدمة مع واجهة عربية كاملة وإدارة متطورة للمعاملات مع نظام إشعارات وتحليلات متقدمة",
+  "main": "server.js",
+  "scripts": {
+    "start": "node start.js",
+    "dev": "nodemon start.js",
+    "server": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "echo \"✅ تم تثبيت التبعيات بنجاح\""
+  },
+  "keywords": [
+    "brokerage",
+    "platform",
+    "arabic",
+    "financial",
+    "transactions",
+    "admin",
+    "dashboard",
+    "statistics",
+    "notifications",
+    "analytics",
+    "pwa",
+    "real-time"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "bcryptjs": "^2.4.3",
+    "sqlite3": "^5.1.6",
+    "pg": "^8.11.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/brokerage-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/brokerage-platform/issues"
+  },
+  "homepage": "https://github.com/yourusername/brokerage-platform#readme"
+} 
